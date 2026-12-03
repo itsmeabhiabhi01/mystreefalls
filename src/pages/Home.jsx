@@ -5,7 +5,6 @@ import {
   MapPin,
   ArrowRight,
   ArrowDown,
-  Users,
   MessageCircle,
   Sparkles,
   Maximize2,
@@ -49,7 +48,7 @@ export default function Home() {
       {/* 1. HERO SECTION */}
       <section
         ref={heroRef}
-        className="relative h-screen min-h-[680px] max-h-[1000px] overflow-hidden flex items-end"
+        className="relative min-h-[100svh] md:h-screen md:min-h-[680px] max-h-[1000px] overflow-hidden flex items-end"
       >
         <motion.div
           style={{ y: heroY, opacity: heroOpacity }}
@@ -63,40 +62,40 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-t from-[#183D2B]/90 via-[#183D2B]/35 to-[#183D2B]/30" />
         </motion.div>
 
-        <div className="relative z-10 max-w-7xl mx-auto w-full px-5 md:px-10 pb-16 md:pb-24 flex flex-col md:flex-row md:items-end justify-between gap-10">
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-5 md:px-10 pt-24 pb-28 md:pb-24 flex flex-col md:flex-row md:items-end justify-between gap-10">
           <motion.div
             initial={{ opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="max-w-3xl space-y-6 text-[#F6F3EA]"
+            className="max-w-3xl space-y-5 sm:space-y-6 text-[#F6F3EA]"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F6F3EA]/15 backdrop-blur-md border border-[#F6F3EA]/25 text-xs tracking-[0.2em] uppercase">
-              <MapPin className="w-3.5 h-3.5 text-[#D8C9AD]" />
+            <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#F6F3EA]/15 backdrop-blur-md border border-[#F6F3EA]/25 text-[11px] sm:text-xs tracking-[0.18em] sm:tracking-[0.2em] uppercase">
+              <MapPin className="w-3.5 h-3.5 text-[#D8C9AD] shrink-0" />
               <span>{PROPERTY.location}.</span>
             </div>
 
-            <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-[84px] font-medium leading-[1.02] tracking-tight">
+            <h1 className="font-serif text-[40px] sm:text-6xl md:text-7xl lg:text-[84px] font-medium leading-[1.05] sm:leading-[1.02] tracking-tight">
               Find Your Escape in Nature.
             </h1>
 
-            <p className="text-base md:text-xl text-[#D8C9AD] max-w-xl leading-relaxed font-light">
+            <p className="text-sm sm:text-base md:text-xl text-[#D8C9AD] max-w-xl leading-relaxed font-light">
               Mud house amidst waterfalls and farms, surrounded with village view
               and forest in Poondi, Kodaikanal.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
               <a
                 href={buildWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 bg-[#F6F3EA] text-[#183D2B] px-7 py-4 rounded-full text-xs md:text-sm font-semibold tracking-[0.14em] uppercase hover:bg-[#D8C9AD] transition-all duration-300 shadow-xl"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#F6F3EA] text-[#183D2B] px-7 py-4 rounded-full text-xs md:text-sm font-semibold tracking-[0.14em] uppercase hover:bg-[#D8C9AD] transition-all duration-300 shadow-xl"
               >
                 <MessageCircle className="w-4 h-4" />
                 Book Your Stay
               </a>
               <Link
                 to="/stay"
-                className="inline-flex items-center gap-2.5 border border-[#F6F3EA]/45 text-[#F6F3EA] px-7 py-4 rounded-full text-xs md:text-sm font-medium tracking-[0.14em] uppercase hover:bg-[#F6F3EA]/10 transition-all duration-300"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 border border-[#F6F3EA]/45 text-[#F6F3EA] px-7 py-4 rounded-full text-xs md:text-sm font-medium tracking-[0.14em] uppercase hover:bg-[#F6F3EA]/10 transition-all duration-300"
               >
                 Explore Our Stay
                 <ArrowRight className="w-4 h-4" />
@@ -126,8 +125,8 @@ export default function Home() {
       </section>
 
       {/* 2. ABOUT OUR STAY */}
-      <section id="about" className="py-24 md:py-32 bg-[#F6F3EA]">
-        <div className="max-w-7xl mx-auto px-5 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <section id="about" className="py-16 sm:py-24 md:py-32 bg-[#F6F3EA]">
+        <div className="max-w-7xl mx-auto px-5 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -142,9 +141,9 @@ export default function Home() {
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
               />
             </div>
-            <div className="hidden sm:block absolute -bottom-8 -right-8 w-56 bg-[#183D2B] text-[#F6F3EA] p-6 rounded-2xl shadow-xl">
-              <p className="font-serif text-3xl text-[#D8C9AD]">1,950 m</p>
-              <p className="text-xs tracking-[0.16em] uppercase text-[#A8B89A] mt-1">
+            <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-8 sm:-right-8 sm:w-56 bg-[#183D2B] text-[#F6F3EA] p-5 sm:p-6 rounded-2xl shadow-xl flex sm:block items-center justify-between gap-4">
+              <p className="font-serif text-2xl sm:text-3xl text-[#D8C9AD] shrink-0">1,950 m</p>
+              <p className="text-xs tracking-[0.16em] uppercase text-[#A8B89A] sm:mt-1 text-right sm:text-left">
                 High-altitude Poondi mist belt
               </p>
             </div>
@@ -186,9 +185,9 @@ export default function Home() {
       </section>
 
       {/* 3. ACCOMMODATION */}
-      <section className="py-24 md:py-32 bg-white">
+      <section className="py-16 sm:py-24 md:py-32 bg-white">
         <div className="max-w-7xl mx-auto px-5 md:px-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-10 md:mb-14">
             <div className="space-y-3 max-w-2xl">
               <p className="text-xs tracking-[0.26em] uppercase text-[#244B35] font-semibold">
                 Sanctuaries & Cottages
@@ -222,13 +221,9 @@ export default function Home() {
                       alt={room.name}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     />
-                    <div className="absolute top-4 left-4 bg-[#183D2B]/85 backdrop-blur-sm text-[#F6F3EA] px-3.5 py-1.5 rounded-full text-xs flex items-center gap-1.5">
-                      <Users className="w-3.5 h-3.5 text-[#A8B89A]" />
-                      {room.capacity}
-                    </div>
                   </div>
 
-                  <div className="p-7 space-y-4">
+                  <div className="p-5 sm:p-7 space-y-4">
                     <div>
                       <p className="text-[11px] tracking-[0.2em] uppercase text-[#244B35] font-semibold">
                         {room.subtitle}
@@ -255,11 +250,10 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="px-7 pb-7 pt-2">
+                <div className="px-5 sm:px-7 pb-6 sm:pb-7 pt-2">
                   <a
                     href={buildWhatsAppUrl({
                       accommodation: room.name,
-                      guests: room.capacity,
                     })}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -276,9 +270,9 @@ export default function Home() {
       </section>
 
       {/* 4. EXPERIENCE NATURE */}
-      <section className="py-24 md:py-32 bg-[#183D2B] text-[#F6F3EA]">
+      <section className="py-16 sm:py-24 md:py-32 bg-[#183D2B] text-[#F6F3EA]">
         <div className="max-w-7xl mx-auto px-5 md:px-10">
-          <div className="max-w-2xl space-y-4 mb-16">
+          <div className="max-w-2xl space-y-4 mb-10 sm:mb-16">
             <p className="text-xs tracking-[0.26em] uppercase text-[#A8B89A] font-semibold">
               Experience Nature
             </p>
@@ -308,7 +302,7 @@ export default function Home() {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                 </div>
-                <div className="p-7 space-y-2.5">
+                <div className="p-5 sm:p-7 space-y-2.5">
                   <span className="text-[11px] tracking-[0.2em] uppercase text-[#A8B89A]">
                     {exp.tag}
                   </span>
@@ -326,9 +320,9 @@ export default function Home() {
       </section>
 
       {/* 5. GALLERY */}
-      <section className="py-24 md:py-32 bg-[#F6F3EA]">
+      <section className="py-16 sm:py-24 md:py-32 bg-[#F6F3EA]">
         <div className="max-w-7xl mx-auto px-5 md:px-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-12">
             <div>
               <p className="text-xs tracking-[0.26em] uppercase text-[#244B35] font-semibold">
                 Visual Journal
@@ -338,13 +332,13 @@ export default function Home() {
               </h2>
             </div>
 
-            <div className="flex flex-wrap gap-2">
+            <div className="flex sm:flex-wrap items-center gap-2 overflow-x-auto no-scrollbar -mx-5 px-5 sm:mx-0 sm:px-0 pb-1">
               {CATEGORIES.map((cat) => (
                 <button
                   key={cat}
                   type="button"
                   onClick={() => setActiveCategory(cat)}
-                  className={`px-4 py-2 rounded-full text-xs tracking-[0.12em] uppercase font-medium transition-colors cursor-pointer ${
+                  className={`shrink-0 px-4 py-2 rounded-full text-xs tracking-[0.12em] uppercase font-medium transition-colors cursor-pointer ${
                     activeCategory === cat
                       ? "bg-[#183D2B] text-[#F6F3EA]"
                       : "bg-white text-[#183D2B] border border-[#D8C9AD] hover:bg-[#D8C9AD]/30"
@@ -356,7 +350,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+          <div className="columns-1 sm:columns-2 lg:columns-3 gap-5 sm:gap-6 space-y-5 sm:space-y-6">
             {filteredGallery.map((item, idx) => (
               <motion.div
                 layout
@@ -374,7 +368,7 @@ export default function Home() {
                     <Play className="w-4 h-4 fill-current ml-0.5" />
                   </div>
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#183D2B]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-5 text-[#F6F3EA]">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#183D2B]/85 via-transparent to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-4 sm:p-5 text-[#F6F3EA]">
                   <div>
                     <p className="text-[10px] tracking-[0.2em] uppercase text-[#D8C9AD]">
                       {item.category}
@@ -390,8 +384,8 @@ export default function Home() {
       </section>
 
       {/* 6. EXPLORE POONDI & KODAIKANAL */}
-      <section className="py-24 md:py-32 bg-white">
-        <div className="max-w-7xl mx-auto px-5 md:px-10 space-y-10">
+      <section className="py-16 sm:py-24 md:py-32 bg-white">
+        <div className="max-w-7xl mx-auto px-5 md:px-10 space-y-8 sm:space-y-10">
           <div className="space-y-3">
             <p className="text-xs tracking-[0.26em] uppercase text-[#244B35] font-semibold">
               Explore Poondi & Kodaikanal
@@ -432,9 +426,9 @@ export default function Home() {
       </section>
 
       {/* 7. GUEST EXPERIENCES & HOSPITALITY PROMISE */}
-      <section className="py-24 bg-[#D8C9AD]/30 border-y border-[#D8C9AD]/60">
+      <section className="py-16 sm:py-24 bg-[#D8C9AD]/30 border-y border-[#D8C9AD]/60">
         <div className="max-w-7xl mx-auto px-5 md:px-10">
-          <div className="text-center max-w-2xl mx-auto space-y-3 mb-14">
+          <div className="text-center max-w-2xl mx-auto space-y-3 mb-10 sm:mb-14">
             <div className="inline-flex items-center gap-2 text-xs tracking-[0.24em] uppercase text-[#244B35] font-semibold">
               <Sparkles className="w-4 h-4" />
               Guest Experiences
@@ -453,7 +447,7 @@ export default function Home() {
             {HOSPITALITY_PILLARS.map((pillar) => (
               <div
                 key={pillar.title}
-                className="bg-white p-8 rounded-3xl border border-[#D8C9AD]/60 shadow-sm space-y-3"
+                className="bg-white p-6 sm:p-8 rounded-3xl border border-[#D8C9AD]/60 shadow-sm space-y-3"
               >
                 <h3 className="font-serif text-2xl text-[#183D2B]">
                   {pillar.title}

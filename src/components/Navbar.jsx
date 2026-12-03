@@ -34,6 +34,20 @@ export default function Navbar() {
     setMobileOpen(false);
   }, [pathname]);
 
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
   const solidNav = scrolled || !isHome;
 
   return (
@@ -70,18 +84,18 @@ export default function Navbar() {
           </nav>
 
           {/* Center Editorial Brand */}
-          <Link to="/" className="flex items-center gap-3 group">
+          <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group">
             <img
               src="/logo.png"
               alt="Mystree Falls Mudhouse Logo"
-              className="w-10 h-10 md:w-11 md:h-11 rounded-full object-cover border border-[#D8C9AD]/60 shadow-sm shrink-0"
+              className="w-9 h-9 sm:w-10 sm:h-10 md:w-11 md:h-11 rounded-full object-cover border border-[#D8C9AD]/60 shadow-sm shrink-0"
             />
             <div className="flex flex-col items-start">
-              <span className="font-serif text-xl md:text-[26px] tracking-[0.06em] font-semibold leading-none">
+              <span className="font-serif text-lg sm:text-xl md:text-[26px] tracking-[0.06em] font-semibold leading-none">
                 {PROPERTY.name}
               </span>
               <span
-                className={`text-[10px] tracking-[0.28em] uppercase mt-1 ${
+                className={`text-[9px] sm:text-[10px] tracking-[0.24em] sm:tracking-[0.28em] uppercase mt-1 ${
                   solidNav ? "text-[#244B35]" : "text-[#D8C9AD]"
                 }`}
               >
@@ -133,8 +147,9 @@ export default function Navbar() {
           <button
             type="button"
             aria-label="Toggle Menu"
+            aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden p-2 rounded-full border border-current/25 transition-transform active:scale-95"
+            className="lg:hidden w-11 h-11 flex items-center justify-center rounded-full border border-current/25 transition-transform active:scale-95"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -149,14 +164,16 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-40 bg-[#183D2B] text-[#F6F3EA] pt-24 pb-24 px-8 flex flex-col justify-between lg:hidden overflow-y-auto"
+            className="fixed inset-0 z-[45] bg-[#183D2B] text-[#F6F3EA] pt-22 pb-[max(2rem,env(safe-area-inset-bottom))] px-6 sm:px-8 flex flex-col justify-between lg:hidden overflow-y-auto"
           >
-            <div className="flex flex-col gap-4 mt-4">
+            <div className="flex flex-col gap-2 mt-2">
               {[...LEFT_LINKS, ...RIGHT_LINKS].map((link, idx) => (
                 <Link
                   key={link.to}
                   to={link.to}
-                  className="font-serif text-3xl tracking-wide py-2 border-b border-[#A8B89A]/20 flex items-center justify-between"
+                  className={`font-serif text-2xl sm:text-3xl tracking-wide py-3 border-b border-[#A8B89A]/20 flex items-center justify-between ${
+                    pathname === link.to ? "text-[#D8C9AD]" : ""
+                  }`}
                 >
                   <span>{link.label}</span>
                   <span className="text-xs font-sans tracking-[0.2em] text-[#A8B89A]">
@@ -174,7 +191,7 @@ export default function Navbar() {
                 href={buildWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2.5 bg-[#F6F3EA] text-[#183D2B] py-4 rounded-full font-medium text-sm tracking-wider uppercase"
+                className="w-full inline-flex items-center justify-center gap-2.5 bg-[#F6F3EA] text-[#183D2B] py-4 rounded-full font-semibold text-sm tracking-wider uppercase active:scale-[0.98] transition-transform"
               >
                 <MessageCircle className="w-4 h-4" />
                 Enquire via WhatsApp

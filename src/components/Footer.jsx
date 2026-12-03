@@ -4,9 +4,9 @@ import { PROPERTY, buildWhatsAppUrl } from "../data/propertyData";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#183D2B] text-[#F6F3EA] pt-20 pb-24 md:pb-12 border-t border-[#A8B89A]/15">
+    <footer className="bg-[#183D2B] text-[#F6F3EA] pt-14 sm:pt-20 pb-28 md:pb-12 border-t border-[#A8B89A]/15">
       <div className="max-w-7xl mx-auto px-5 md:px-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-[#A8B89A]/20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-9 sm:gap-12 pb-12 sm:pb-16 border-b border-[#A8B89A]/20">
           {/* Brand */}
           <div className="lg:col-span-4 space-y-5">
             <div className="flex items-center gap-3.5">

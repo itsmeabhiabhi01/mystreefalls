@@ -29,12 +29,12 @@ export default function WhatsAppFloating() {
       </motion.a>
 
       {/* Mobile Bottom Sticky CTA */}
-      <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#F6F3EA]/95 backdrop-blur-md border-t border-[#183D2B]/15 px-4 py-3">
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#F6F3EA]/95 backdrop-blur-md border-t border-[#183D2B]/15 px-4 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <a
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full flex items-center justify-center gap-2.5 bg-[#183D2B] text-[#F6F3EA] py-3.5 rounded-full text-xs font-semibold tracking-[0.16em] uppercase shadow-lg active:scale-[0.98] transition-transform"
+          className="w-full flex items-center justify-center gap-2.5 bg-[#183D2B] text-[#F6F3EA] py-3 rounded-full text-xs font-semibold tracking-[0.14em] uppercase shadow-lg active:scale-[0.98] transition-transform"
         >
           <MessageCircle className="w-4 h-4" />
           Book / Enquire via WhatsApp

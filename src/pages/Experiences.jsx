@@ -5,13 +5,13 @@ import BookingSection from "../components/BookingSection";
 
 export default function Experiences() {
   return (
-    <div className="pt-28 md:pt-36">
-      <section className="max-w-7xl mx-auto px-5 md:px-10 pb-20">
-        <div className="max-w-3xl space-y-4 mb-14">
+    <div className="pt-24 sm:pt-28 md:pt-36">
+      <section className="max-w-7xl mx-auto px-5 md:px-10 pb-14 sm:pb-20">
+        <div className="max-w-3xl space-y-4 mb-10 sm:mb-14">
           <p className="text-xs tracking-[0.26em] uppercase text-[#244B35] font-semibold">
             Experience Nature
           </p>
-          <h1 className="font-serif text-5xl md:text-6xl font-medium text-[#183D2B]">
+          <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-medium leading-[1.06] text-[#183D2B]">
             Slow Days in the Western Ghats
           </h1>
           <p className="text-base text-[#244B35]/90 leading-relaxed">
@@ -37,7 +37,7 @@ export default function Experiences() {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
               </div>
-              <div className="p-8 space-y-3">
+              <div className="p-6 sm:p-8 space-y-3">
                 <span className="text-xs tracking-[0.2em] uppercase text-[#244B35] font-semibold">
                   {exp.tag}
                 </span>
@@ -52,7 +52,7 @@ export default function Experiences() {
           ))}
         </div>
 
-        <div className="mt-14 text-center">
+        <div className="mt-10 sm:mt-14 text-center">
           <a
             href={buildWhatsAppUrl({
               customText:
@@ -60,7 +60,7 @@ export default function Experiences() {
             })}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 bg-[#183D2B] text-[#F6F3EA] px-8 py-4 rounded-full text-xs font-semibold tracking-[0.14em] uppercase hover:bg-[#244B35] transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#183D2B] text-[#F6F3EA] px-8 py-4 rounded-full text-xs font-semibold tracking-[0.14em] uppercase hover:bg-[#244B35] transition-colors"
           >
             <MessageCircle className="w-4 h-4" />
             Ask About Experiences on WhatsApp

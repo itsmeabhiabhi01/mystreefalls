@@ -41,8 +41,6 @@ export const ACCOMMODATIONS = [
     subtitle: "Private stone & timber sanctuary",
     description:
       "Tucked beneath ancient shola trees with a private sit-out facing the drifting mist. Crafted with local granite, warm teak, and wide glass openings that bring the forest indoors.",
-    capacity: "2 – 3 Guests",
-    maxGuests: 3,
     size: "480 sq. ft.",
     view: "Misty Shola Forest & Valley",
     image: "/media/mudhouse-stay-01.jpg",
@@ -61,8 +59,6 @@ export const ACCOMMODATIONS = [
     subtitle: "Panoramic ridge-facing suite",
     description:
       "Wake up to clouds drifting across your floor-to-ceiling window. Designed for couples and solo writers seeking quiet mornings, warm linen, and uninterrupted valley views.",
-    capacity: "2 Guests",
-    maxGuests: 2,
     size: "420 sq. ft.",
     view: "Poondi Ridge & Sunrise Slope",
     image: "/media/mudhouse-dreams-02.jpg",
@@ -81,8 +77,6 @@ export const ACCOMMODATIONS = [
     subtitle: "Spacious two-bay hillside retreat",
     description:
       "An expansive homestay wing built for families and close friends. Features interconnected sleeping quarters, a shared stone hearth lounge, and direct access to the garden lawn.",
-    capacity: "4 – 6 Guests",
-    maxGuests: 6,
     size: "760 sq. ft.",
     view: "Garden Lawn & Waterfall Trail",
     image: "/media/mudhouse-poondi-04.jpg",
